@@ -90,6 +90,10 @@
   footer { background: var(--ink); color: #d3dbec; font-size: 15px; padding: 36px 0; }
   footer strong { color: #fff; }
 
+  .signup { max-width: 480px; display: grid; gap: 14px; }
+  .signup input[type=email] { font: inherit; width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 6px; }
+  .signup .btn { margin-top: 0; border: 0; font-family: inherit; font-size: inherit; cursor: pointer; justify-self: start; }
+
   @media (max-width: 760px) {
     html { scroll-padding-top: 110px; }
     .hero .wrap { grid-template-columns: 1fr; gap: 40px; padding-top: 48px; padding-bottom: 48px; }
@@ -207,6 +211,19 @@
       </div>
     </div>
   </section>
+  <section id="signup">
+    <div class="wrap">
+      <h2>교회 소식 받기</h2>
+      <p>동의 관리(UCM) 테스트용입니다. 실제 이메일 주소를 입력하지 마세요.</p><br>
+      <form class="signup" id="newsletter-form">
+        <label for="newsletter-email">이메일</label>
+        <input type="email" id="newsletter-email" name="email" placeholder="test1@example.com" required>
+        <label><input type="checkbox" id="newsletter-consent" name="newsletter_consent"> (선택) 이메일로 교회 소식을 받는 것에 동의합니다.</label>
+        <button class="btn" type="submit">제출</button>
+        <p id="signup-status" role="status"></p>
+      </form>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -229,6 +246,26 @@
       best.row.querySelector('th').textContent + ', ' + best.row.querySelector('.time').textContent;
     document.getElementById('next').hidden = false;
   })();
+</script>
+<!-- Securiti UCM: 소식 받기 폼의 동의 수집 -->
+<script>
+  document.getElementById('newsletter-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('signup-status').textContent = '제출했습니다. 동의 기록을 보내는 중입니다.';
+  });
+</script>
+<script src='https://cdn-prod.securiti.ai/consent/form-consent-sdk.js'></script>
+<script>
+window.addEventListener('load', function() {
+    FormConsentSDK.initialize({
+        codeGenMetadata:{"formPropertyId":"2","formSelector":"[id*=\"newsletter-form\"]","subjectIdentifiers":[{"name":"email","selector":"#newsletter-email","isPrimary":true}],"consentIdentifiers":[{"type":"checkbox","name":"newsletter_consent","selector":"#newsletter-consent","propertyId":58,"consentValue":"checked"}],"consentTrigger":{"action":"submit","selector":""}},
+        url: 'https://app.securiti.ai/privaci/v1/',
+        cmpQuill:'0b41f628-64a8-4da2-86c2-17cd6e5e43fe',
+        orgId:'1',
+        onConsentSuccess: function () { document.getElementById('signup-status').textContent = '동의 기록이 저장되었습니다.'; },
+        onConsentFailure: function () { document.getElementById('signup-status').textContent = '동의 기록을 저장하지 못했습니다.'; }
+    })
+})
 </script>
 </body>
 </html>
