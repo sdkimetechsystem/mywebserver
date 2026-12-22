@@ -247,13 +247,8 @@
     document.getElementById('next').hidden = false;
   })();
 </script>
-<!-- Securiti UCM: 소식 받기 폼의 동의 수집 -->
-<script>
-  document.getElementById('newsletter-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    document.getElementById('signup-status').textContent = '제출했습니다. 동의 기록을 보내는 중입니다.';
-  });
-</script>
+	
+
 <script src='https://cdn-prod.securiti.ai/consent/form-consent-sdk.js'></script>
 <script>
 window.addEventListener('load', function() {
